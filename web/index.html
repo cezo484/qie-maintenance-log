@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QIE Maintenance Log</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">QIE Hackathon 3.0</p>
+      <h1>Maintenance Log</h1>
+      <p class="lede">A public, append-only maintenance record for machines, pumps, motors, and site equipment.</p>
+      <div class="status" id="status">Live mode: reading entries from QIE mainnet.</div>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Contract</h2>
+        <dl>
+          <dt>Network</dt><dd>QIE mainnet, chain 1990</dd>
+          <dt>RPC</dt><dd>https://rpc1mainnet.qie.digital</dd>
+          <dt>Explorer</dt><dd>https://mainnet.qie.digital</dd>
+          <dt>Address</dt><dd id="contractAddress">0x1e6c1611e4adedca52347e192580ce18df01499f</dd>
+        </dl>
+      </article>
+
+      <article class="card">
+        <h2>Interface</h2>
+        <ul class="mono">
+          <li>addEntry(string assetId, string note)</li>
+          <li>entryCount()</li>
+          <li>getEntry(uint256 index)</li>
+          <li>hashNote(string note)</li>
+          <li>EntryAdded event</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Entries</h2>
+        <button id="refreshButton" type="button">Refresh from chain</button>
+      </div>
+      <div id="entries" class="entries"></div>
+    </section>
+
+    <section class="card">
+      <h2>How it works</h2>
+      <ol>
+        <li>A technician records an asset id and a short maintenance note.</li>
+        <li>The contract stores the note hash, timestamp, and recorder address.</li>
+        <li>The readable note is emitted in the EntryAdded event.</li>
+        <li>Anyone can read the log from QIE mainnet and check the hash.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
